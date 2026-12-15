@@ -18,5 +18,6 @@ echo http://$SERVICE_IP:{{ .Values.services.targetPort }}
 WARNING: SECRET_KEY_BASE is still set to the placeholder value from earlier versions of this chart,
 so anyone who knows it can forge sessions. Generate a new value with `bundle exec rails secret`
 and set it with `--set env.SECRET_KEY_BASE=<value>` (or in existingEnvSecret).
-Changing it signs out all existing sessions.
+Changing it invalidates everything signed with the old value, such as super admin
+sessions, widget sessions and saved signed links.
 {{- end }}
