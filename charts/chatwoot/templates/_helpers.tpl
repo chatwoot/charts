@@ -228,19 +228,25 @@ Set redis URL
 {{- end -}}
 
 {{/*
-SECRET_KEY_BASE: the explicit value when set, otherwise the value stored in the existing env secret, otherwise a new random value.
+SECRET_KEY_BASE, in order: an explicit value, the value stored in the existing env secret,
+a random value on a fresh install against a live cluster, otherwise the old placeholder.
+Offline renders (helm template, GitOps tools) cannot see the cluster, so they keep the old
+placeholder instead of generating a new key on every render.
 */}}
 {{- define "chatwoot.secretKeyBase" -}}
+{{- $placeholder := "replace_with_your_super_duper_secret_key_base" -}}
 {{- $value := .Values.env.SECRET_KEY_BASE | default "" | toString -}}
-{{- if or (eq $value "") (eq $value "replace_with_your_super_duper_secret_key_base") -}}
+{{- if and (ne $value "") (ne $value $placeholder) -}}
+{{- $value -}}
+{{- else -}}
 {{- $existing := lookup "v1" "Secret" .Release.Namespace (printf "%s-env" (include "chatwoot.fullname" .)) -}}
 {{- $data := dig "data" dict $existing -}}
 {{- if hasKey $data "SECRET_KEY_BASE" -}}
 {{- index $data "SECRET_KEY_BASE" | b64dec -}}
-{{- else -}}
+{{- else if and .Release.IsInstall (lookup "v1" "ServiceAccount" .Release.Namespace "default") -}}
 {{- randAlphaNum 128 -}}
-{{- end -}}
 {{- else -}}
-{{- $value -}}
+{{- $placeholder -}}
+{{- end -}}
 {{- end -}}
 {{- end -}}

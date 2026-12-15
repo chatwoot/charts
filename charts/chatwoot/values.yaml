@@ -238,8 +238,9 @@ env:
   REDIS_SENTINELS: ""
   REDIS_TLS: false
   S3_BUCKET_NAME: ""
-  # Leave empty to generate a random value on install. Upgrades reuse the value stored in the existing secret.
-  # Set it explicitly (generate with `bundle exec rails secret`) when rendering with `helm template`, e.g. GitOps tools.
+  # Leave empty to generate a random value on a fresh `helm install`. Upgrades reuse the value stored in the existing secret.
+  # Offline renders (`helm template`, GitOps tools) cannot generate or look it up, so set it explicitly there
+  # (generate with `bundle exec rails secret`).
   SECRET_KEY_BASE: ""
   SENTRY_DSN: ""
   SLACK_CLIENT_ID: ""
