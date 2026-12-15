@@ -69,7 +69,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | `env.MAILER_SENDER_EMAIL`            | The email from which all outgoing emails are sent.                              | `""`                                                       |
 | `env.RAILS_ENV`                      | Sets rails environment.                                                         | `"production"`                                             |
 | `env.RAILS_MAX_THREADS`              | Number of threads each worker will use.                                         | `"5"`                                                      |
-| `env.SECRET_KEY_BASE`                | Used to verify the integrity of signed cookies. Ensure a secure value is set.   | `replace_with_your_super_duper_secret_key_base`            |
+| `env.SECRET_KEY_BASE`                | Used to verify the integrity of signed cookies. Generated on a fresh install and kept on upgrade when empty. Set it explicitly when rendering with `helm template` or GitOps tools. | `""`            |
 | `env.SENTRY_DSN`                     | Sentry data source name.                                                        | `""`                                                       |
 | `env.SMTP_ADDRESS`                   | Set your smtp address.                                                          |`""`                                                        |
 | `env.SMTP_AUTHENTICATION`            | Allowed values: `plain`,`login`,`cram_md5`                                      | `"plain"`                                                  |

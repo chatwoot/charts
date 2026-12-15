@@ -13,3 +13,11 @@ You can watch the status by running
 
 export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ template "chatwoot.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
 echo http://$SERVICE_IP:{{ .Values.services.targetPort }}
+{{- if eq (include "chatwoot.secretKeyBase" .) "replace_with_your_super_duper_secret_key_base" }}
+
+WARNING: SECRET_KEY_BASE is still set to the placeholder value from earlier versions of this chart,
+so anyone who knows it can forge sessions. Generate a new value with `bundle exec rails secret`
+and set it with `--set env.SECRET_KEY_BASE=<value>` (or in existingEnvSecret).
+Changing it invalidates everything signed with the old value, such as super admin
+sessions, widget sessions and saved signed links.
+{{- end }}
