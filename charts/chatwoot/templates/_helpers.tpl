@@ -226,3 +226,21 @@ Set redis URL
     redis://:$(REDIS_PASSWORD)@{{ .Values.redis.host }}:{{ .Values.redis.port }}
 {{- end -}}
 {{- end -}}
+
+{{/*
+SECRET_KEY_BASE: the explicit value when set, otherwise the value stored in the existing env secret, otherwise a new random value.
+*/}}
+{{- define "chatwoot.secretKeyBase" -}}
+{{- $value := .Values.env.SECRET_KEY_BASE | default "" | toString -}}
+{{- if or (eq $value "") (eq $value "replace_with_your_super_duper_secret_key_base") -}}
+{{- $existing := lookup "v1" "Secret" .Release.Namespace (printf "%s-env" (include "chatwoot.fullname" .)) -}}
+{{- $data := dig "data" dict $existing -}}
+{{- if hasKey $data "SECRET_KEY_BASE" -}}
+{{- index $data "SECRET_KEY_BASE" | b64dec -}}
+{{- else -}}
+{{- randAlphaNum 128 -}}
+{{- end -}}
+{{- else -}}
+{{- $value -}}
+{{- end -}}
+{{- end -}}

@@ -238,7 +238,9 @@ env:
   REDIS_SENTINELS: ""
   REDIS_TLS: false
   S3_BUCKET_NAME: ""
-  SECRET_KEY_BASE: replace_with_your_super_duper_secret_key_base
+  # Leave empty to generate a random value on install. Upgrades reuse the value stored in the existing secret.
+  # Set it explicitly (generate with `bundle exec rails secret`) when rendering with `helm template`, e.g. GitOps tools.
+  SECRET_KEY_BASE: ""
   SENTRY_DSN: ""
   SLACK_CLIENT_ID: ""
   SLACK_CLIENT_SECRET: ""
